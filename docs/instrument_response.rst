@@ -11,4 +11,4 @@ This filter file must be a plain text file that consists of two columns, the wav
 
 If the filter function is too course, or if it contains a very sharply varying response then the results may not be accurate. In these cases it may be necessary to modify the "n_bb_seg" parameter in the lightcurve function, for which the default is 100.
 
-.. warning:: SPIDERMAN normally calculates ratios in flux density assuming a uniform *energy flux* response - a uniform counts / photon response function will be different by a factor of hc / lambda, therefore it is possible to recover a different result with a uniform response function than you would get by setting the upper and lower bounds of the integration with l1 and l2.
+.. warning:: SPIDERMAN normally calculates ratios in flux density assuming a uniform *energy flux* response - a uniform counts / photon response function will be different by a factor of lambda / hc, therefore it is possible to recover a different result with a uniform response function than you would get by setting the upper and lower bounds of the integration with l1 and l2.

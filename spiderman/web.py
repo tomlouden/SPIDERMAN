@@ -11,9 +11,10 @@ def get_filter(response):
 		l = line.strip('\n').split(' ')
 		wvl = float(l[0])
 		filter_wvls += [wvl]
-		# dividing by the factor of wvl makes the response proportional 
-		# to units of energy density instead of photon number
-		filter_responses += [hc*float(l[1]) / wvl]
+		# the fluxes are energy densities (W/m^3/sr), so multiplying by
+		# wvl/hc converts them to photon number for a response given in
+		# counts per photon
+		filter_responses += [float(l[1])*wvl / hc]
 	filter_wvls = np.array(filter_wvls)
 	filter_responses = np.array(filter_responses)
 	filter = [filter_wvls,filter_responses]

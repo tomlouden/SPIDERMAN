@@ -271,9 +271,33 @@ double spherical(double lat, double lon, double *a, int therm_flag){
         k = 6;
     }
 
-    double theta = (M_PI/2.0) - (lat+a[k-1]);
-    double phi = M_PI + (lon+a[k-2]);
     int orders = a[k-3];
+
+    // la0 and lo0 (in degrees) give the position of the centre of the
+    // harmonic co-ordinate system relative to the substellar point.
+    // Rotate the point into that co-ordinate system: first by lo0 about
+    // the polar axis, then by la0 about the axis through lon = +-90 deg.
+    double la0 = a[k-2]*M_PI/180.0;
+    double lo0 = a[k-1]*M_PI/180.0;
+
+    double x1 = cos(lat)*cos(lon - lo0);
+    double y1 = cos(lat)*sin(lon - lo0);
+    double z1 = sin(lat);
+
+    double x2 = x1*cos(la0) + z1*sin(la0);
+    double z2 = z1*cos(la0) - x1*sin(la0);
+    if(z2 > 1.0){
+        z2 = 1.0;
+    }
+    if(z2 < -1.0){
+        z2 = -1.0;
+    }
+
+    double lat_r = asin(z2);
+    double lon_r = atan2(y1, x2);
+
+    double theta = (M_PI/2.0) - lat_r;
+    double phi = M_PI + lon_r;
 
     x_vec[0] = cos(theta);
 
